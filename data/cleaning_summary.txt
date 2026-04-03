@@ -1,0 +1,77 @@
+
+ADULT CENSUS INCOME PREDICTION - DATA CLEANING REPORT
+======================================================
+
+Dataset: Adult Census Income (UCI ML Repository via OpenML)
+API URL: https://www.openml.org/data/get_csv/1595261/phpMawTba
+Date: 2026-01-25
+
+INITIAL DATA STATE
+------------------
+- Rows: 48,842
+- Columns: 15
+- File: adult_census_raw.csv
+
+DATA QUALITY ISSUES FOUND
+--------------------------
+1. Duplicate Rows: 52 (0.11%)
+2. Missing Value Markers ('?'):
+   - workclass: 2,799 (5.73%)
+   - occupation: 2,809 (5.75%)
+   - native-country: 857 (1.75%)
+   - Total: 6,465 '?' values
+3. Outliers Detected:
+   - fnlwgt: 224 (0.46%)
+   - capital-gain: 4,035 (8.27%)
+   - capital-loss: 2,282 (4.68%)
+   - hours-per-week: 6,624 (13.58%)
+
+CLEANING ACTIONS TAKEN
+-----------------------
+1. Removed Duplicates:
+   - Action: Dropped 52 duplicate rows
+   - Result: 48,790 rows remaining
+
+2. Handled Missing Values:
+   - Action: Replaced '?' with mode (most frequent value) for each column
+   - workclass '?' → ' Private' (mode)
+   - occupation '?' → ' Prof-specialty' (mode)
+   - native-country '?' → ' United-States' (mode)
+   - Result: 0 missing values
+
+3. Handled Outliers:
+   - Action: Kept all outliers (legitimate census values)
+   - Rationale: High capital gains/losses and long work hours are real data points
+             that are important for income prediction
+
+4. Feature Engineering:
+   - Created 7 new derived features:
+     * age_group: Binned age into 6 categories
+     * work_hours_category: Categorized work hours (Part-time, Full-time, etc.)
+     * has_capital_gain: Binary indicator for capital gains
+     * has_capital_loss: Binary indicator for capital losses
+     * total_capital: Net capital (gain - loss)
+     * is_married: Binary indicator for married status
+     * education_level: Simplified education categories
+     * income_binary: Binary encoding of target variable
+
+5. Target Variable:
+   - Original: 'class' (<=50K, >50K)
+   - Created: 'income_binary' (0, 1)
+   - Distribution: 75% class 0, 25% class 1 (3:1 ratio)
+   - Note: Moderate class imbalance; will be addressed during model training
+
+FINAL CLEANED DATA STATE
+-------------------------
+- Rows: 48,790
+- Columns: 23
+- File: adult_census_cleaned.csv
+- Missing Values: 0
+- Duplicates: 0
+- Quality: Ready for ML modeling
+
+NOTES
+-----
+- Categorical encoding not performed (will be done during modeling)
+- Class imbalance documented but not addressed (will be handled with class weights)
+- All cleaning steps are transparent and reproducible

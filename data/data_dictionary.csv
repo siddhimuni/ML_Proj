@@ -1,0 +1,24 @@
+Feature,Type,Description,Values/Range
+age,Numeric,Age in years,17-90
+workclass,Categorical,Employment type,"Private, Self-emp, Gov, etc."
+fnlwgt,Numeric,Census sampling weight,Varies
+education,Categorical,Highest education level,"HS-grad, Bachelors, etc."
+education-num,Numeric,Years of education,1-16
+marital-status,Categorical,Marital status,"Married, Single, Divorced, etc."
+occupation,Categorical,Job type,"Prof-specialty, Craft-repair, etc."
+relationship,Categorical,Relationship role,"Husband, Wife, Own-child, etc."
+race,Categorical,Race,"White, Black, Asian, etc."
+sex,Categorical,Gender,"Male, Female"
+capital-gain,Numeric,Capital gains income,0-99999
+capital-loss,Numeric,Capital loss,0-4356
+hours-per-week,Numeric,Work hours per week,1-99
+native-country,Categorical,Country of origin,"United-States, Mexico, etc."
+class,Categorical,Income class (TARGET),"<=50K, >50K"
+age_group,Categorical,Age grouped into ranges,"18-25, 26-35, 36-45, 46-55, 56-65, 65+"
+work_hours_category,Categorical,Work hours category,"Part-time, Full-time, Overtime, Excessive"
+has_capital_gain,Binary,Has any capital gains,"0=No, 1=Yes"
+has_capital_loss,Binary,Has any capital losses,"0=No, 1=Yes"
+total_capital,Numeric,Net capital (gain - loss),Varies
+is_married,Binary,Is married,"0=No, 1=Yes"
+education_level,Categorical,Simplified education,"No-HS, HS-grad, Some-college, etc."
+income_binary,Binary,Income class encoded (TARGET),"0=<=50K, 1=>50K"
